@@ -1,10 +1,11 @@
 ﻿---
-title: "로드 밸런서(Load Balancer): Scale-Out부터 L4 vs L7, 헬스 체크, 세션 불일치, SSL Termination까지"
+title: "로드 밸런서(Load Balancer)"
 date: 2026-12-01T20:40:00+09:00
 draft: false
 summary: "트래픽 증가에 대응하는 Scale-Up과 Scale-Out의 차이부터 로드 밸런서의 4가지 이점, OSI 계층 기준 L4 vs L7 로드 밸런서의 동작과 장단점, 그리고 헬스 체크·세션 불일치·SSL/TLS Termination 핵심 개념을 정리합니다."
-categories: ["Backend"]
-tags: ["Load Balancer", "Scale-Out", "L4", "L7", "Health Check", "SSL Termination", "Network", "Backend"]
+categories: ["CS"]
+aliases: ["/backend/load-balancer-scale-out-l4-vs-l7/"]
+tags: ["Load Balancer", "Scale-Out", "L4", "L7", "Health Check", "SSL Termination", "Network", "CS"]
 ---
 
 ## 1. 로드 밸런서(Load Balancer)는 왜 필요할까?
