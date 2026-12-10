@@ -78,7 +78,7 @@ String s = (String) list.get(0); // 컴파일러가 자동으로 캐스팅 삽�
 
 ```java
 List<Integer> ints = new ArrayList<>();
-List<Number> nums = ints; // 컴파일 에러! (List<Integer>는 List<Number>가 아니다)
+List<Number> nums = ints; // 컴파일 에러 (List<Integer>는 List<Number>가 아니다)
 ```
 
 왜 Java는 상식적으로 될 것 같은 이 대입을 막아 두었을까? 만약 허용했다고 가정하고 아래 코드를 따라가 보면 이유가 단번에 이해된다.
@@ -89,9 +89,9 @@ List<Integer> ints = new ArrayList<>();
 ints.add(10);
 
 List<Number> nums = ints; // (가정) 만약 이게 허용된다면?
-nums.add(3.14);           // Double도 Number의 자식이므로 컴파일 통과! (힙 오염 발생)
+nums.add(3.14);           // Double도 Number의 자식이므로 컴파일 통과 (힙 오염 발생)
 
-Integer value = ints.get(1); // 실제 들어있는 건 3.14(Double) -> 런타임 ClassCastException!
+Integer value = ints.get(1); // 실제 들어있는 건 3.14(Double) -> 런타임 ClassCastException
 ```
 
 상위 타입 참조(`List<Number>`)를 통해 전혀 다른 하위 타입(`Double`)이 `List<Integer>` 내부로 침투해 버리는 <strong>힙 오염(Heap Pollution)</strong>이 발생하고, 결국 런타임에 `ClassCastException`이 터지게 된다.
@@ -112,7 +112,7 @@ public double sum(List<Number> numbers) {
 }
 
 List<Integer> ints = List.of(1, 2, 3);
-sum(ints); // 컴파일 에러! List<Integer>는 List<Number>에 넘길 수 없다.
+sum(ints); // 컴파일 에러 (List<Integer>는 List<Number>에 넘길 수 없다)
 ```
 
 `sum()` 메서드는 리스트에 새로운 값을 넣는 것도 아니고, 그저 숫자를 꺼내서 더하기만 할 뿐인데 불공변성 때문에 `List<Integer>`나 `List<Double>`을 넘길 수 없게 된다.
@@ -132,10 +132,10 @@ sum(ints); // 컴파일 에러! List<Integer>는 List<Number>에 넘길 수 없�
 ```java
 public double sum(List<? extends Number> numbers) {
     double total = 0;
-    for (Number n : numbers) { // 읽기(Read) 가능: 뭐가 들어있든 무조건 Number의 자식!
+    for (Number n : numbers) { // 읽기(Read) 가능: 뭐가 들어있든 무조건 Number의 자식
         total += n.doubleValue();
     }
-    // numbers.add(10);        // 쓰기(Write) 컴파일 에러!
+    // numbers.add(10);        // 쓰기(Write) 컴파일 에러
     return total;
 }
 
@@ -152,10 +152,10 @@ sum(List.of(1.5, 2.5, 3.5)); // List<Double> 전달 가능
 
 ```java
 public void addNumbers(List<? super Integer> list) {
-    list.add(10); // 쓰기(Write) 가능: List<Integer>, List<Number>, List<Object> 어디든 Integer는 담을 수 있음!
+    list.add(10); // 쓰기(Write) 가능: List<Integer>, List<Number>, List<Object> 어디든 Integer는 담을 수 있음
     list.add(20);
 
-    // Integer n = list.get(0); // 컴파일 에러! 실제 리스트가 List<Object>일 수도 있음
+    // Integer n = list.get(0); // 컴파일 에러 (실제 리스트가 List<Object>일 수도 있음)
     Object obj = list.get(0);   // 읽기는 최상위 타입인 Object로만 가능
 }
 
