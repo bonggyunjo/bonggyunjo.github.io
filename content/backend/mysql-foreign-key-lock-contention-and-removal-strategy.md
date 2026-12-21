@@ -1,4 +1,4 @@
-﻿---
+---
 title: "MySQL 외래키(Foreign Key) 제약조건이 대규모 트래픽에서 유발하는 부모-자식 쓰기 락(Lock) 경합과 제거 전략"
 date: 2026-11-21T15:05:00+09:00
 draft: false
@@ -96,7 +96,7 @@ SELECT * FROM accounts WHERE id = 1 FOR UPDATE;
 
 이제 S-Lock과 X-Lock의 동작을 바탕으로 다시 외래키 문제로 돌아와 보자. MySQL(InnoDB)에서 외래키가 대규모 트래픽 환경의 병목과 데드락을 유발하는 핵심 원인은 **데이터 무결성을 지키기 위해 DB 엔진이 내부적으로 거는 '암묵적 락(Implicit Lock)'** 때문이다.
 
-자식 테이블(`OrderItem`)에 데이터를 `INSERT`하거나 외래키 컬럼을 `UPDATE`할 때, InnoDB는 *"내가 참조하려는 부모(`Product`)가 방금 누군가에게 삭제되거나 변경되고 있지 않은가?"*를 보장하기 위해 **부모 테이블의 해당 레코드에 암묵적으로 `S-Lock`을 건다.**
+자식 테이블(`OrderItem`)에 데이터를 `INSERT`하거나 외래키 컬럼을 `UPDATE`할 때, InnoDB는 "내가 참조하려는 부모(`Product`)가 방금 누군가에게 삭제되거나 변경되고 있지 않은가?"를 보장하기 위해 **부모 테이블의 해당 레코드에 암묵적으로 `S-Lock`을 건다.**
 
 ```text
 [트랜잭션 A: 주문 상품 등록]

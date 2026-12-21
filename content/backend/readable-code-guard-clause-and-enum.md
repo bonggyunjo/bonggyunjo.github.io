@@ -17,7 +17,7 @@ tags: ["Clean Code", "Refactoring", "Guard Clause", "Enum", "OCP", "Java", "Back
 
 ## 1. 중첩 `if-else` 화살표 제거: 보호 구문(Guard Clause)
 
-`if` 안에 `if` 안에 `else`가 여러 단계로 파고드는 형태를 흔히 <strong>화살표 모양 코드(Arrow Anti-Pattern)</strong>라고 부른다. 중첩이 깊어질수록 코드를 읽는 개발자는 *"A가 참이고, B도 참이고, C는 거짓인 상태에서..."*라는 전제를 머릿속에 계속 쌓아 두어야 한다.
+`if` 안에 `if` 안에 `else`가 여러 단계로 파고드는 형태를 흔히 <strong>화살표 모양 코드(Arrow Anti-Pattern)</strong>라고 부른다. 중첩이 깊어질수록 코드를 읽는 개발자는 "A가 참이고, B도 참이고, C는 거짓인 상태에서..."라는 전제를 머릿속에 계속 쌓아 두어야 한다.
 
 이를 없애는 가장 효과적인 기법이 <strong>보호 구문(Guard Clause / Early Return)</strong>이다.
 
@@ -142,7 +142,7 @@ public long calculateDiscountedPrice(MemberGrade grade, long price) {
 
 ## 4. Q&A: 주석을 많이 달수록 친절하고 좋은 코드일까?
 
-가독성 이야기를 하다 보면 *"그렇다면 주석을 꼼꼼하게 많이 달아 놓을수록 친절하고 좋은 코드 아닐까?"*라는 의문이 자연스럽게 따라온다.
+가독성 이야기를 하다 보면 "그렇다면 주석을 꼼꼼하게 많이 달아 놓을수록 친절하고 좋은 코드 아닐까?"라는 의문이 자연스럽게 따라온다.
 
 이에 대한 대표적인 답은 로버트 C. 마틴(Robert C. Martin)의 유명한 조언으로 요약된다.
 

@@ -64,7 +64,7 @@ public class OrderService {
 
 Spring은 단일 애플리케이션(JVM) 내부에서 발행-구독(Pub/Sub) 구조를 손쉽게 구현할 수 있도록 `ApplicationEventPublisher`를 기본 제공한다.
 
-- **이벤트(Event)**: *"주문이 생성되었다(`OrderCreatedEvent`)"*처럼 과거에 어떤 일이 발생했다는 사실을 담는 객체다.
+- **이벤트(Event)**: "주문이 생성되었다(`OrderCreatedEvent`)"처럼 과거에 어떤 일이 발생했다는 사실을 담는 객체다.
 - **`ApplicationEventPublisher`**: 이벤트를 발행해 관심 있는 리스너들에게 전파하는 역할이다.
 
 ```java

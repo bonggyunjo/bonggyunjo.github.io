@@ -1,4 +1,4 @@
-﻿---
+---
 title: "JPA 복합키 매핑: @IdClass vs @EmbeddedId의 차이와 equals & hashCode가 필수인 이유"
 date: 2026-11-24T12:20:00+09:00
 draft: false
@@ -112,7 +112,7 @@ Enrollment result = em.find(Enrollment.class, searchKey);
 `equals()`와 `hashCode()`를 재정의하지 않으면 `Object` 클래스의 기본 구현을 쓰게 되는데, 이는 내부 값이 아니라 <strong>객체의 메모리 주소값(`==`)</strong>을 비교한다.
 
 - 저장할 때 만든 `EnrollmentId(1L, 2L)`과 조회할 때 `new`로 새로 만든 `EnrollmentId(1L, 2L)`은 안에 든 숫자는 같아도 **서로 다른 메모리 주소**를 가진다.
-- 결국 1차 캐시는 *"처음 보는 키네?"*라고 판단해 <strong>캐시 미스(Cache Miss)</strong>가 발생하고, 이미 메모리에 올라와 있는데도 불필요한 DB `SELECT` 쿼리가 다시 나가거나 영속성 컨텍스트의 **동일성(Identity) 보장**이 깨지게 된다.
+- 결국 1차 캐시는 "처음 보는 키네?"라고 판단해 <strong>캐시 미스(Cache Miss)</strong>가 발생하고, 이미 메모리에 올라와 있는데도 불필요한 DB `SELECT` 쿼리가 다시 나가거나 영속성 컨텍스트의 **동일성(Identity) 보장**이 깨지게 된다.
 
 ---
 
@@ -121,7 +121,7 @@ Enrollment result = em.find(Enrollment.class, searchKey);
 ### 1) 왜 대리키(`AUTO_INCREMENT`) + `UNIQUE INDEX`를 더 선호할까?
 
 - **외래키(FK) 참조의 복잡성**: 복합키를 가진 테이블을 다른 테이블이 참조하면, 자식 테이블에도 PK 컬럼 2개가 모두 외래키로 따라붙는다. 테이블 관계가 깊어질수록 조인 조건과 매핑 코드가 빠르게 복잡해진다.
-- **비즈니스 변경에 취약**: 예를 들어 나중에 *"같은 학생이 같은 강의를 재수강할 수 있다"*로 요구사항이 바뀌면, PK 구조 자체를 뜯어고쳐야 한다. 반면 대리키(`id`)를 PK로 두고 `(student_id, course_id)`에 `UNIQUE` 제약조건을 걸어두면 요구사항이 바뀔 때 제약조건만 유연하게 조정하면 된다.
+- **비즈니스 변경에 취약**: 예를 들어 나중에 "같은 학생이 같은 강의를 재수강할 수 있다"로 요구사항이 바뀌면, PK 구조 자체를 뜯어고쳐야 한다. 반면 대리키(`id`)를 PK로 두고 `(student_id, course_id)`에 `UNIQUE` 제약조건을 걸어두면 요구사항이 바뀔 때 제약조건만 유연하게 조정하면 된다.
 
 ### 2) 복합키 사용 시 Spring Data JPA `save()` 성능 주의점
 

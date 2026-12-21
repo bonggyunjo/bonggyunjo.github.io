@@ -1,4 +1,4 @@
-﻿---
+---
 title: "페이지 교체 알고리즘(Page Replacement Algorithm)의 본질과 백엔드 캐시(Redis, InnoDB) 적용 원리"
 date: 2026-11-18T16:45:00+09:00
 draft: false
@@ -39,7 +39,7 @@ tags: ["OS", "Virtual Memory", "Page Replacement", "LRU", "LFU", "FIFO", "Redis"
 | :--- | :--- | :--- |
 | **FIFO** (First-In, First-Out) | 메모리에 **가장 먼저 들어온** 페이지 | 구현이 가장 단순하지만, 자주 쓰이는 페이지도 오래됐다는 이유로 쫓아낸다. 프레임을 늘려도 페이지 부재가 오히려 증가하는 <strong>벨라디의 모순(Belady's Anomaly)</strong>이 발생할 수 있다. |
 | **OPT** (Optimal) | **앞으로 가장 오랫동안 쓰이지 않을** 페이지 | 이론상 페이지 부재가 가장 적은 최적의 알고리즘이지만, 미래의 참조 순서를 미리 알아야 하므로 실제 구현은 불가능하다. 다른 알고리즘을 평가하는 **이론적 기준선**으로 쓴다. |
-| **LRU** (Least Recently Used) | **가장 오랫동안 사용되지 않은** 페이지 | *"최근에 쓴 데이터는 곧 다시 쓰인다"*는 <strong>시간 지역성(Temporal Locality)</strong>을 반영해 시험과 실무 캐시 시스템에서 가장 자주 다뤄진다. ([LRU 참고 정리](https://gymdev.tistory.com/60)) |
+| **LRU** (Least Recently Used) | **가장 오랫동안 사용되지 않은** 페이지 | "최근에 쓴 데이터는 곧 다시 쓰인다"는 <strong>시간 지역성(Temporal Locality)</strong>을 반영해 시험과 실무 캐시 시스템에서 가장 자주 다뤄진다. ([LRU 참고 정리](https://gymdev.tistory.com/60)) |
 | **LFU** (Least Frequently Used) | **참조 횟수가 가장 적은** 페이지 | 많이 쓰인 데이터를 오래 남길 수 있지만, 과거에 누적 횟수가 많았던 데이터가 최근에는 안 쓰이는데도 메모리를 계속 차지하는 등 **최근 사용 흐름을 덜 반영**할 수 있다. |
 | **NUR / 2차 기회 (Clock)** | **참조 비트(Reference Bit)** 등을 활용 | 각 페이지에 참조 비트와 변경 비트(Dirty Bit)를 두어 최근 사용 여부를 표시하고, 교체 후보가 되었을 때 비트가 1이면 0으로 바꾸며 **한 번 더 기회를 주는** 방식으로 LRU를 가볍게 근사한다. |
 

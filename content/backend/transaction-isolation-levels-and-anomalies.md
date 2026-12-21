@@ -1,4 +1,4 @@
-﻿---
+---
 title: "트랜잭션 격리 수준(Isolation Level) 4단계와 3대 이상현상(Anomalies)의 원리"
 date: 2026-11-23T13:25:00+09:00
 draft: false
@@ -33,7 +33,7 @@ tags: ["Database", "Transaction", "Isolation Level", "MVCC", "2PL", "MySQL", "In
 
 ## 2. DB 엔진의 동시성 제어 메커니즘: 2PL vs MVCC
 
-격리 수준이 *"무엇을 막아야 하는지"*를 정한 규칙이라면, DB 엔진이 이를 실제로 구현하는 핵심 메커니즘은 크게 두 가지로 나뉜다.
+격리 수준이 "무엇을 막아야 하는지"를 정한 규칙이라면, DB 엔진이 이를 실제로 구현하는 핵심 메커니즘은 크게 두 가지로 나뉜다.
 
 ### 1) 락 기반 제어 — 2PL (Two-Phase Locking)
 

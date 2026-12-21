@@ -7,7 +7,7 @@ categories: ["Backend"]
 tags: ["Database", "MySQL", "EXPLAIN", "EXPLAIN ANALYZE", "Query Tuning", "Index", "Optimizer", "Backend"]
 ---
 
-SQL은 *"어떤 조건의 데이터가 필요하다"*고 결과만 기술하는 <strong>선언적 언어(Declarative Language)</strong>다. 실제로 디스크나 메모리 버퍼 풀에서 어떤 인덱스를 타고 어떤 순서로 테이블을 읽을지는 MySQL 내부의 <strong>옵티마이저(Optimizer)</strong>가 결정한다.
+SQL은 "어떤 조건의 데이터가 필요하다"고 결과만 기술하는 <strong>선언적 언어(Declarative Language)</strong>다. 실제로 디스크나 메모리 버퍼 풀에서 어떤 인덱스를 타고 어떤 순서로 테이블을 읽을지는 MySQL 내부의 <strong>옵티마이저(Optimizer)</strong>가 결정한다.
 
 따라서 슬로우 쿼리를 개선하려면 옵티마이저가 선택한 실행 경로를 읽고 어디서 병목이 터지는지 짚어낼 수 있어야 한다. 먼저 네 가지 핵심 용어를 짚고 시작하자.
 
