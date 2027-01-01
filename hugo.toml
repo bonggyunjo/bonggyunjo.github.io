@@ -1,6 +1,6 @@
 baseURL = 'https://bonggyunjo.github.io/'
 languageCode = 'ko-kr'
-title = "bonggyun's blog"
+title = "bonggyunjo의 개인 블로그"
 theme = 'PaperMod'
 
 [outputs]
